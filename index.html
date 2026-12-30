@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Bob</title><meta name="theme-color" content="#ffcf1f"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
+<style>
+:root{color-scheme:light;--ink:#15233a;--sol:#ffcf1f;--bla:#28aee0;--rod:#e5432f;--hvit:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--sol);color:var(--ink);font:600 17px/1.25 "Baloo 2",Nunito,"Trebuchet MS",system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:18px;min-height:52px;padding:6px 8px;background:var(--hvit);box-shadow:0 4px 0 #0002}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+button:focus-visible{outline:4px solid var(--ink)}
+#topp{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px 8px}
+#boble{background:var(--hvit);border-radius:20px;padding:12px 16px;font-size:19px;min-height:64px;display:flex;align-items:center}
+#start{display:grid;align-content:center;justify-items:center;gap:18px;padding:16px;text-align:center}
+#start svg{width:min(62vw,34vh)}
+#koble{background:var(--ink);color:#fff;font-size:26px;min-height:76px;width:min(340px,100%);border-radius:24px}
+#start progress{width:min(340px,100%);height:16px;accent-color:var(--rod)}
+#start p{margin:0;max-width:34ch}
+#spill{background:var(--bla);border-radius:30px 30px 0 0;display:grid;grid-template-rows:auto auto minmax(150px,1fr) auto;gap:12px;padding:16px;min-height:0}
+[hidden]{display:none!important}
+#triks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#fjes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#fjes button{padding:3px;min-height:46px;border-radius:14px;background:#d9f2fc}
+#fjes svg{display:block;width:100%;height:36px}
+#spak{justify-self:center;align-self:center;height:100%;max-height:300px;max-width:min(300px,82vw);aspect-ratio:1;border-radius:50%;background:#0e7fab;position:relative;touch-action:none;display:grid;place-items:center}
+#spak i{position:absolute;color:#fff8;font-style:normal;font-size:26px;line-height:1}
+#spak i:nth-of-type(1){top:8px}#spak i:nth-of-type(2){bottom:8px}#spak i:nth-of-type(3){left:12px}#spak i:nth-of-type(4){right:12px}
+#knott{width:40%;height:40%;border-radius:50%;background:var(--sol);box-shadow:0 6px 0 #0003;pointer-events:none}
+#bunn{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+#stopp{background:var(--rod);color:#fff;font-size:22px;min-height:62px}
+@media(orientation:landscape) and (max-height:560px){#spill{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto}#spak{grid-column:2;grid-row:1/4;height:min(64vh,280px)}#topp{padding:6px 16px;grid-template-columns:60px 1fr}#boble{min-height:44px;padding:6px 14px}#start svg{width:26vh}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style></head><body>
+<div id="topp" hidden><svg id="lite" viewBox="0 0 120 100" aria-hidden="true"></svg><div id="boble" role="status">Bjeff!</div></div>
+<section id="start"><svg id="stor" viewBox="0 0 120 100" aria-hidden="true"></svg>
+<button id="koble">Vekk Bob</button><progress id="gang" max="1" value="0" hidden></progress>
+<p id="hjelp" role="status">Slå på Bob, så han blinker blått. Trykk på knappen og velg ham i listen.</p></section>
+<section id="spill" hidden>
+<div id="triks"></div><div id="fjes"></div>
+<div id="spak" role="application" aria-label="Kjør Bob. Dra knotten dit han skal."><i>▲</i><i>▼</i><i>◀</i><i>▶</i><div id="knott"></div></div>
+<div id="bunn"><button id="stopp">Stopp</button><button id="slipp">God natt</button></div></section>
+<script src="program.js"></script><script src="bob.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Samme 5x5-fjes som Bob viser på lysene sine
+const FJES={glad:'9909999099000009000909990',trist:'9909999099000000999090009',redd:'9909999099000000999009990',sint:'9000909090000000999090009',sovende:'0000099099000000999000000',forelsket:'0909099999999990999000900',overrasket:'9909999099000000090000900',dod:'9000909090009000909090009'};
+const lys=(f,x,y,s)=>[...FJES[f]].map((v,i)=>`<circle cx="${x+(i%5)*s}" cy="${y+(i/5|0)*s}" r="${s*.4}" fill="${v==='0'?'#dfe3e6':'#ff9d00'}"/>`).join('');
+const hund=f=>`<path d="M22 14 8 26l6 44 14-6z M98 14l14 12-6 44-14-6z" fill="#15233a"/><rect x="18" y="8" width="84" height="34" rx="12" fill="#fff" stroke="#15233a" stroke-width="3"/><circle cx="40" cy="25" r="11" fill="#15233a"/><circle cx="80" cy="25" r="11" fill="#15233a"/><circle cx="43" cy="22" r="4" fill="#fff"/><circle cx="83" cy="22" r="4" fill="#fff"/><rect x="28" y="46" width="64" height="50" rx="10" fill="#fff" stroke="#15233a" stroke-width="3"/>${lys(f,44,55,8)}`;
+let humor='glad';
+const visBob=f=>{humor=f;$('lite').innerHTML=$('stor').innerHTML=hund(f)};
+const si=t=>{$('boble').textContent=t};
+const TRIKS=[['Logre','triks logre','Vrikk, vrikk!','glad'],['Bjeff','triks bjeff','Bjeff, bjeff!','glad'],['Dans','triks dans','Se på meg!','glad'],['Kast opp','triks kast_opp','Bææærk …','overrasket'],['Spill død','triks spill_dod','X  X','dod'],['Hva ser du?','sanser','','']];
+const NAVN={glad:'Glad',trist:'Trist',redd:'Redd',sint:'Sint',sovende:'Søvnig',forelsket:'Forelsket',overrasket:'Overrasket'};
+const FARGE={rod:'rødt',gul:'gult',gronn:'grønt',blaa:'blått',hvit:'hvitt'};
+const bob=new Bob(()=>vistart('Mistet kontakten med Bob. Trykk for å vekke ham igjen.'));
+let opptatt=false,spak=[0,0],kjorte=false,vaaken=null;
+const vistart=t=>{$('start').hidden=false;$('spill').hidden=$('topp').hidden=true;$('koble').disabled=false;$('gang').hidden=true;$('hjelp').textContent=t;visBob('sovende');spak=[0,0];if(vaaken){vaaken.release().catch(()=>{});vaaken=null}};
+const holdLys=async()=>{try{vaaken=await navigator.wakeLock.request('screen')}catch(e){vaaken=null}};
+const reaksjon=(r)=>{if(r==='sover'||r==='sovnet'){visBob('sovende');si('Zzz … Trykk på halen min!')}else if(r==='hindring')si('Stopp! Noe står i veien.');else if(r==='skremt'){visBob('redd');si('Rødt! Jeg ble redd.')}else if(r==='sitter_fast')si('Hjelp, jeg sitter fast!')};
+const forklar=d=>{if(d.sover==='ja'){reaksjon('sover');return}const a=d.avstand_cm;let t=a==='fritt'?'Ingenting foran meg':a==='ukjent'?'Jeg har ingen øyne':'Noe er '+a+' cm foran meg';const f=FARGE[d.farge]||'';t+=f?', og snuten ser '+f+'.':'.';if(+d.batteri_volt<7)t+=' Jeg trenger strøm!';si(t)};
+const gjor=async(liste,tekst,f)=>{if(opptatt||!bob.klar)return;opptatt=true;if(navigator.vibrate)navigator.vibrate(15);try{if(f)visBob(f);if(tekst)si(tekst);let d={};for(const k of liste)d=await bob.send(k);if('avstand_cm'in d)forklar(d);else if(d.mangler)si('Fant ikke '+d.mangler+'. Sjekk ledningen.');else reaksjon(d.resultat)}catch(e){if(bob.klar)si(e.message)}opptatt=false};
+$('triks').innerHTML=TRIKS.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('');
+$('fjes').innerHTML=Object.keys(NAVN).map(f=>`<button data-f="${f}" aria-label="${NAVN[f]}"><svg viewBox="0 0 40 40">${lys(f,4,4,8)}</svg></button>`).join('');
+$('triks').onclick=e=>{const b=e.target.closest('button');if(b){const t=TRIKS[b.dataset.i];gjor([t[1]],t[2],t[3])}};
+$('fjes').onclick=e=>{const b=e.target.closest('button');if(b)gjor(['humor '+b.dataset.f,'lyd '+b.dataset.f],NAVN[b.dataset.f]+'!',b.dataset.f)};
+const stopp=()=>{spak=[0,0];knott(0,0);bob.stopp().catch(()=>{})};
+$('stopp').onclick=()=>{stopp();si('Stoppet.')};
+$('slipp').onclick=async()=>{stopp();await bob.slipp();vistart('Bob er sluppet. Nå kan PC-en eller Claude bruke ham.')};
+// Spaken: sleng knotten dit Bob skal
+const knott=(x,y)=>{$('knott').style.transform=`translate(${x*75}%,${y*75}%)`};
+let finger=null;
+const dra=e=>{const r=$('spak').getBoundingClientRect();let x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;const l=Math.hypot(x,y),m=.75;x/=m;y/=m;if(l>m){x*=m/l;y*=m/l}knott(x,y);const d=v=>Math.abs(v)<.18?0:v;spak=[Math.round(-d(y)*260),Math.round(d(x)*(d(y)?90:130))]};
+$('spak').addEventListener('pointerdown',e=>{finger=e.pointerId;$('spak').setPointerCapture(finger);dra(e)});
+$('spak').addEventListener('pointermove',e=>{if(e.pointerId===finger)dra(e)});
+for(const n of['pointerup','pointercancel'])$('spak').addEventListener(n,e=>{if(e.pointerId===finger){finger=null;spak=[0,0];knott(0,0)}});
+$('spak').addEventListener('contextmenu',e=>e.preventDefault());
+setInterval(async()=>{if(!bob.klar||opptatt||!(spak[0]||spak[1]||kjorte))return;opptatt=true;const[f,s]=spak;kjorte=!!(f||s);try{const d=await bob.send(`fri ${f} ${s}`);if(d.resultat)reaksjon(d.resultat)}catch(e){if(bob.klar)si(e.message)}opptatt=false},90);
+$('koble').onclick=async()=>{
+ if(!navigator.bluetooth){$('hjelp').textContent='Denne nettleseren kan ikke snakke med Bob. Åpne siden i Chrome på en Android-telefon.';return}
+ $('koble').disabled=true;$('hjelp').textContent='Vekker Bob …';
+ try{const d=await bob.koble(v=>{$('gang').hidden=false;$('gang').value=v});
+  $('start').hidden=true;$('spill').hidden=$('topp').hidden=false;visBob('glad');si(/hjul=nei/.test(d)?'Bjeff! Men jeg finner ikke hjulene mine.':'Bjeff, bjeff! Jeg er våken!');holdLys()}
+ catch(e){const n=e.name;try{if(n!=='NotFoundError')await bob.slipp()}catch(x){}
+  vistart(n==='NotFoundError'?'Fant du ikke Bob i listen? Sjekk at han blinker blått, og at PC-en og Claude har sluppet ham.':n==='SecurityError'||n==='NotAllowedError'?'Chrome må få lov til å bruke Bluetooth. Sjekk tillatelsene, og prøv igjen.':n==='NetworkError'?'Fikk ikke kontakt. Gå nærmere Bob, slå ham av og på, og prøv igjen.':(e.message||'Noe gikk galt. Prøv igjen.'))}};
+document.addEventListener('visibilitychange',()=>{if(!bob.klar)return;if(document.hidden)stopp();else holdLys()});
+visBob('sovende');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
