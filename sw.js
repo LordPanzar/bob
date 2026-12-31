@@ -1,5 +1,5 @@
 // Henter siste versjon når det er nett, og bruker lagret kopi når det ikke er det.
-const LAGER = 'bob-1', FILER = ['./', 'index.html', 'bob.js', 'program.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png'];
+const LAGER = 'bob-2', FILER = ['./', 'index.html', 'bob.js', 'program.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(LAGER).then(c => c.addAll(FILER)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(n => Promise.all(n.filter(x => x.startsWith('bob-') && x !== LAGER).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

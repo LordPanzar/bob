@@ -36,12 +36,21 @@
       const p = Uint8Array.from(atob(window.PROGRAM), c => c.charCodeAt(0));
       if (p.length > plassTil) throw new Error('Programmet er for stort for huben.');
       const tall = n => [n & 255, n >> 8 & 255, n >> 16 & 255, n >>> 24];
-      await this.skriv([3, ...tall(0)]);
-      for (let i = 0; i < p.length; i += maks - 5) {
-        await this.skriv([4, ...tall(i), ...p.subarray(i, i + maks - 5)]);
-        fremdrift(0.05 + 0.9 * i / p.length);
+      // Huben avbryter hvis overføringen stopper opp i ett sekund, så prøv flere ganger
+      for (let forsok = 1; ; forsok++) {
+        try {
+          await this.skriv([3, ...tall(0)]);
+          for (let i = 0; i < p.length; i += maks - 5) {
+            await this.skriv([4, ...tall(i), ...p.subarray(i, i + maks - 5)]);
+            fremdrift(0.05 + 0.9 * i / p.length);
+          }
+          await this.skriv([3, ...tall(p.length)]);
+          break;
+        } catch (e) {
+          if (forsok === 4 || !this.enhet.gatt.connected) throw e;
+          await pause(1500);
+        }
       }
-      await this.skriv([3, ...tall(p.length)]);
       this.tekst = '';
       const klar = new Promise((ja, nei) => { this.klarSvar = ja; setTimeout(() => nei(new Error('Bob startet ikke. Slå ham av og på, og prøv igjen.')), 15000); });
       await this.skriv(plasser ? [1, this.plass] : [1]);

@@ -21,6 +21,7 @@ button:focus-visible{outline:4px solid var(--ink)}
 #spill{background:var(--bla);border-radius:30px 30px 0 0;display:grid;grid-template-rows:auto auto minmax(150px,1fr) auto;gap:12px;padding:16px;min-height:0}
 [hidden]{display:none!important}
 #triks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#triks button:last-child{grid-column:1/-1;background:var(--sol);min-height:46px;padding:4px}
 #fjes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 #fjes button{padding:3px;min-height:46px;border-radius:14px;background:#d9f2fc}
 #fjes svg{display:block;width:100%;height:36px}
@@ -30,7 +31,7 @@ button:focus-visible{outline:4px solid var(--ink)}
 #knott{width:40%;height:40%;border-radius:50%;background:var(--sol);box-shadow:0 6px 0 #0003;pointer-events:none}
 #bunn{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 #stopp{background:var(--rod);color:#fff;font-size:22px;min-height:62px}
-@media(orientation:landscape) and (max-height:560px){#spill{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto}#spak{grid-column:2;grid-row:1/4;height:min(64vh,280px)}#topp{padding:6px 16px;grid-template-columns:60px 1fr}#boble{min-height:44px;padding:6px 14px}#start svg{width:26vh}}
+@media(orientation:landscape) and (max-height:560px){#triks{grid-template-columns:repeat(4,minmax(0,1fr))}#triks button:last-child{grid-column:span 2}#spill{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto}#spak{grid-column:2;grid-row:1/4;height:min(64vh,280px)}#topp{padding:6px 16px;grid-template-columns:60px 1fr}#boble{min-height:44px;padding:6px 14px}#start svg{width:26vh}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style></head><body>
 <div id="topp" hidden><svg id="lite" viewBox="0 0 120 100" aria-hidden="true"></svg><div id="boble" role="status">Bjeff!</div></div>
@@ -52,7 +53,7 @@ const hund=f=>`<path d="M22 14 8 26l6 44 14-6z M98 14l14 12-6 44-14-6z" fill="#1
 let humor='glad';
 const visBob=f=>{humor=f;$('lite').innerHTML=$('stor').innerHTML=hund(f)};
 const si=t=>{$('boble').textContent=t};
-const TRIKS=[['Logre','triks logre','Vrikk, vrikk!','glad'],['Bjeff','triks bjeff','Bjeff, bjeff!','glad'],['Dans','triks dans','Se på meg!','glad'],['Kast opp','triks kast_opp','Bææærk …','overrasket'],['Spill død','triks spill_dod','X  X','dod'],['Hva ser du?','sanser','','']];
+const TRIKS=[['Logre','triks logre','Vrikk, vrikk!','glad'],['Bjeff','triks bjeff','Bjeff, bjeff!','glad'],['Dans','triks dans','Se på meg!','glad'],['Kast opp','triks kast_opp','Bææærk …','overrasket'],['Spill død','triks spill_dod','X  X','dod'],['Hva ser du?','sanser','',''],['Tipp!','triks tipp','Nå kommer lasset!','glad']];
 const NAVN={glad:'Glad',trist:'Trist',redd:'Redd',sint:'Sint',sovende:'Søvnig',forelsket:'Forelsket',overrasket:'Overrasket'};
 const FARGE={rod:'rødt',gul:'gult',gronn:'grønt',blaa:'blått',hvit:'hvitt'};
 const bob=new Bob(()=>vistart('Mistet kontakten med Bob. Trykk for å vekke ham igjen.'));
